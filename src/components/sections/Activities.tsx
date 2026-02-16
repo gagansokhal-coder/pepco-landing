@@ -1,88 +1,122 @@
 import Section from '../ui/Section';
-import { FaTools, FaCalendarAlt, FaUserFriends, FaBolt, FaRocket, FaPen } from 'react-icons/fa';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { HiOutlineVideoCamera, HiOutlineStar, HiOutlineClock, HiOutlineUsers } from 'react-icons/hi';
 
 const Activities = () => {
-  const activities = [
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+
+  const lectures = [
     {
-      title: "Workshops",
-      description: "Hands-on sessions covering various tech topics, from web development to AI/ML.",
-      label: "Recurring",
-      icon: <FaTools className="text-3xl" />
+      title: 'Introduction to Neural Networks',
+      instructor: 'Prof. Sharma',
+      duration: '2h 15m',
+      rating: '4.9',
+      viewers: '1.2K',
+      tag: 'Featured',
+      gradient: 'from-brand-500 to-accent-violet',
     },
     {
-      title: "Events",
-      description: "Hackathons, coding competitions, and tech talks from industry professionals.",
-      label: "Seasonal",
-      icon: <FaCalendarAlt className="text-3xl" />
+      title: 'Reinforcement Learning Masterclass',
+      instructor: 'Dr. Patel',
+      duration: '3h 40m',
+      rating: '4.8',
+      viewers: '890',
+      tag: 'New',
+      gradient: 'from-accent-violet to-accent-fuchsia',
     },
     {
-      title: "Cohorts",
-      description: "Structured multi-week learning groups focused on specific technologies or projects.",
-      label: "Limited Spots",
-      icon: <FaUserFriends className="text-3xl" />
+      title: 'Robotics Control Systems',
+      instructor: 'Prof. Kumar',
+      duration: '1h 50m',
+      rating: '4.7',
+      viewers: '640',
+      tag: 'Live',
+      gradient: 'from-accent-cyan to-brand-500',
     },
     {
-      title: "Lightning Talks",
-      description: "Quick 5-10 minute presentations from members on cool tech topics or projects.",
-      label: "Open to All",
-      icon: <FaBolt className="text-3xl" />
+      title: 'Transformer Architecture Deep Dive',
+      instructor: 'Dr. Gupta',
+      duration: '2h 30m',
+      rating: '4.9',
+      viewers: '1.5K',
+      tag: 'Popular',
+      gradient: 'from-accent-fuchsia to-accent-rose',
     },
     {
-      title: "Project Showcase",
-      description: "Opportunities to demo your work, get feedback, and celebrate achievements.",
-      label: "Coming Soon",
-      icon: <FaRocket className="text-3xl" />
+      title: 'GANs: From Theory to Practice',
+      instructor: 'Prof. Reddy',
+      duration: '2h 10m',
+      rating: '4.6',
+      viewers: '520',
+      tag: 'Hands-on',
+      gradient: 'from-brand-400 to-accent-cyan',
     },
     {
-      title: "Community Blog",
-      description: "Share learning resources, tutorials, and insights with the wider community.",
-      label: "Coming Soon",
-      icon: <FaPen className="text-3xl" />
+      title: 'MLOps Pipeline with Kubernetes',
+      instructor: 'Dr. Singh',
+      duration: '1h 45m',
+      rating: '4.8',
+      viewers: '780',
+      tag: 'Advanced',
+      gradient: 'from-accent-rose to-brand-500',
     },
   ];
 
   return (
-    <Section id="what-we-do" title="What We Do: Our Activities" bgColor="light">
-      <div className="bg-primary text-white border-3 border-black p-6 shadow-brutal transform rotate-1 md:rotate-0 md:hover:rotate-1 transition-transform mb-10">
-        <p className="text-xl md:text-2xl font-bold text-center">
-          Six exciting ways to learn and grow with OpenLearn NITJ
-        </p>
-      </div>
-      
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {activities.map((activity, index) => (
-          <div 
-            key={index} 
-            className={`border-3 border-black bg-white shadow-brutal relative
-              transform transition-all hover:shadow-brutal-lg hover:-translate-y-1
-              ${index % 2 === 0 
-                ? 'rotate-1 md:rotate-0 md:hover:-rotate-1' 
-                : '-rotate-1 md:rotate-0 md:hover:rotate-1'}`}
+    <Section
+      id="lectures"
+      title="Featured Lectures"
+      subtitle="Dive into our most popular lectures taught by industry experts and leading researchers."
+    >
+      <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {lectures.map((lecture, index) => (
+          <motion.div
+            key={lecture.title}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
+            className="glass-card overflow-hidden group cursor-pointer"
           >
-            <div className="absolute -top-4 -right-4 z-10">
-              <div className="bg-primary text-white border-3 border-black px-4 py-1 shadow-brutal transform rotate-6">
-                <span className="font-bold">{activity.label}</span>
-              </div>
-            </div>
-            
-            <div className="p-6">
-              <div className="flex items-center mb-4">
-                <div className="bg-lightGray p-3 mr-4 border-3 border-black">
-                  {activity.icon}
+            {/* Thumbnail placeholder with gradient */}
+            <div className={`h-40 bg-gradient-to-br ${lecture.gradient} relative flex items-center justify-center`}>
+              <HiOutlineVideoCamera className="text-5xl text-white/60 group-hover:text-white/90 transition-colors duration-300" />
+              {/* Play button overlay */}
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                <div className="w-14 h-14 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
+                  <div className="w-0 h-0 border-l-[12px] border-l-white border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent ml-1" />
                 </div>
-                <h3 className="text-2xl font-bold">{activity.title}</h3>
               </div>
-              
-              <p className="text-lg border-t-3 border-black pt-3">{activity.description}</p>
+              {/* Tag */}
+              <span className="absolute top-3 right-3 text-xs font-semibold uppercase tracking-wider text-white bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full">
+                {lecture.tag}
+              </span>
             </div>
-          </div>
+
+            <div className="p-5">
+              <h3 className="font-heading text-base font-bold text-surface-100 mb-1 line-clamp-2 group-hover:text-brand-300 transition-colors duration-300">
+                {lecture.title}
+              </h3>
+              <p className="text-sm text-surface-400 mb-4">{lecture.instructor}</p>
+
+              <div className="flex items-center gap-4 text-xs text-surface-500">
+                <span className="flex items-center gap-1">
+                  <HiOutlineStar className="text-amber-400" />
+                  {lecture.rating}
+                </span>
+                <span className="flex items-center gap-1">
+                  <HiOutlineClock />
+                  {lecture.duration}
+                </span>
+                <span className="flex items-center gap-1">
+                  <HiOutlineUsers />
+                  {lecture.viewers}
+                </span>
+              </div>
+            </div>
+          </motion.div>
         ))}
-      </div>
-      
-      <div className="text-center mt-12 border-3 border-black p-5 bg-white shadow-brutal inline-block mx-auto transform -rotate-1 hover:rotate-1 transition-transform">
-        <p className="text-lg font-bold">
-          For specific dates and details of upcoming activities, check our Discord server or subscribe to our newsletter.
-        </p>
       </div>
     </Section>
   );

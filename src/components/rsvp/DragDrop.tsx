@@ -1,4 +1,5 @@
 import { useState, useRef, DragEvent } from 'react';
+import { motion } from 'framer-motion';
 import Button from '../ui/Button';
 
 interface DragDropProps {
@@ -13,7 +14,6 @@ const DragDrop = ({ onComplete }: DragDropProps) => {
 
   const handleDragStart = (e: DragEvent<HTMLDivElement>) => {
     setIsDragging(true);
-    // Set the ghost drag image
     if (dragItem.current) {
       const rect = dragItem.current.getBoundingClientRect();
       e.dataTransfer.setDragImage(dragItem.current, rect.width / 2, rect.height / 2);
@@ -32,12 +32,10 @@ const DragDrop = ({ onComplete }: DragDropProps) => {
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     const data = e.dataTransfer.getData('text/plain');
-    
+
     if (data === 'math') {
       setIsDropped(true);
       setIsCorrect(true);
-      
-      // Delay before calling the callback to show the animation
       setTimeout(() => {
         onComplete();
       }, 1000);
@@ -49,70 +47,67 @@ const DragDrop = ({ onComplete }: DragDropProps) => {
   };
 
   return (
-    <div className="mb-12 mx-auto max-w-2xl">
-      <div className="mb-8 text-center">
-        <h3 className="text-2xl font-bold mb-2">
-          Drag 'Math' to 'AI/ML' to unlock the RSVP form
-        </h3>
-        <p className="text-lg text-gray-700 mb-4">
-          This workshop combines mathematical foundations with practical AI/ML applications.
-        </p>
-      </div>
+    <div className="max-w-md mx-auto">
+      <p className="text-surface-400 text-sm mb-6">
+        Drag <span className="text-brand-400 font-semibold">"Math"</span> into{' '}
+        <span className="text-accent-cyan font-semibold">"AI/ML"</span> to unlock the form
+      </p>
 
-      <div className="flex justify-center items-center flex-col md:flex-row gap-8 md:gap-16 my-8">
-        {/* Math Draggable Element */}
+      <div className="flex justify-center items-center gap-8 md:gap-16 my-6">
+        {/* Math Draggable */}
         {!isCorrect && (
-          <div
+          <motion.div
             ref={dragItem}
             draggable
             onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
-            className={`
-              w-32 h-32 flex items-center justify-center
-              bg-white text-black text-2xl font-bold
-              border-3 border-black cursor-grab shadow-brutal
-              ${isDragging ? 'opacity-50' : 'opacity-100'}
-              select-none transform transition hover:scale-105
-            `}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className={`w-24 h-24 rounded-2xl flex items-center justify-center
+              bg-surface-800/60 backdrop-blur-sm text-surface-100 text-lg font-bold
+              border border-brand-500/30 cursor-grab select-none
+              hover:border-brand-500/60 hover:shadow-glow transition-all duration-300
+              ${isDragging ? 'opacity-40' : 'opacity-100'}`}
           >
             Math
-          </div>
+          </motion.div>
         )}
 
-        {/* Target Drop Zone */}
-        <div
+        {/* Drop Zone */}
+        <motion.div
           onDragOver={handleDragOver}
           onDrop={handleDrop}
-          className={`
-            w-48 h-48 flex items-center justify-center
-            bg-primary text-white text-2xl font-bold
-            border-3 border-black 
-            ${isCorrect ? 'animate-pulse' : 'shadow-brutal'}
-            transition-all
-          `}
+          animate={isCorrect ? { scale: [1, 1.05, 1] } : {}}
+          transition={{ duration: 0.5 }}
+          className={`w-32 h-32 rounded-2xl flex items-center justify-center
+            text-lg font-bold border-2 border-dashed transition-all duration-500
+            ${isCorrect
+              ? 'border-accent-cyan/60 bg-accent-cyan/10 text-accent-cyan shadow-glow-cyan'
+              : 'border-surface-600/40 bg-surface-800/30 text-surface-400 hover:border-brand-500/40'
+            }`}
         >
           {isCorrect ? (
-            <div className="flex flex-col items-center">
-              <span className="text-4xl mb-2">✓</span>
-              <span>Math + AI/ML</span>
+            <div className="flex flex-col items-center gap-1">
+              <span className="text-2xl">✓</span>
+              <span className="text-sm">Math + AI/ML</span>
             </div>
           ) : (
             'AI/ML'
           )}
-        </div>
+        </motion.div>
       </div>
 
-      <div className="text-center mt-8">
-        <Button 
-          variant="secondary" 
+      <div className="mt-6">
+        <Button
+          variant="ghost"
           onClick={skipInteraction}
-          className="inline-block"
+          size="sm"
         >
-          Skip Interaction & Show Form
+          Skip → Show Form Directly
         </Button>
       </div>
     </div>
   );
 };
 
-export default DragDrop; 
+export default DragDrop;

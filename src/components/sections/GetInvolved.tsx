@@ -1,92 +1,106 @@
 import Section from '../ui/Section';
-import Button from '../ui/Button';
-import { FaDiscord, FaGithub } from 'react-icons/fa';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { HiOutlinePlay, HiOutlineAcademicCap, HiOutlinePresentationChartLine, HiOutlineCode, HiOutlineDesktopComputer, HiOutlineCubeTransparent } from 'react-icons/hi';
 
 const GetInvolved = () => {
-  const discordInviteLink = import.meta.env.VITE_DISCORD_INVITE_LINK || "YOUR_DISCORD_INVITE_LINK";
-  const githubOrgLink = import.meta.env.VITE_GITHUB_ORG_LINK || "YOUR_GITHUB_ORG_LINK";
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
 
-  const steps = [
+  const tracks = [
     {
-      number: 1,
-      title: "Join Our Discord Community",
-      description: "This is where all the action happens - get help, share ideas, and stay updated on events."
+      icon: <HiOutlineCode className="text-2xl" />,
+      title: 'Python for AI',
+      modules: 12,
+      duration: '6 weeks',
+      level: 'Beginner',
+      gradient: 'from-brand-500 to-accent-violet',
     },
     {
-      number: 2,
-      title: "Attend an Event or Workshop",
-      description: "The best way to get a feel for what we do. Check the Events section for upcoming opportunities."
+      icon: <HiOutlinePresentationChartLine className="text-2xl" />,
+      title: 'Deep Learning Fundamentals',
+      modules: 16,
+      duration: '8 weeks',
+      level: 'Intermediate',
+      gradient: 'from-accent-violet to-accent-fuchsia',
     },
     {
-      number: 3,
-      title: "Find a Project That Interests You",
-      description: "Browse our GitHub repositories or ask in Discord about current projects. Start small, with issues tagged 'good first issue'."
+      icon: <HiOutlineDesktopComputer className="text-2xl" />,
+      title: 'Computer Vision',
+      modules: 10,
+      duration: '5 weeks',
+      level: 'Intermediate',
+      gradient: 'from-accent-cyan to-brand-500',
     },
     {
-      number: 4,
-      title: "Share Your Ideas & Skills",
-      description: "Propose a lightning talk, suggest a project, or offer to help with someone else's work."
-    }
+      icon: <HiOutlineAcademicCap className="text-2xl" />,
+      title: 'NLP & Transformers',
+      modules: 14,
+      duration: '7 weeks',
+      level: 'Advanced',
+      gradient: 'from-accent-fuchsia to-accent-rose',
+    },
+    {
+      icon: <HiOutlineCubeTransparent className="text-2xl" />,
+      title: 'Robotics Essentials',
+      modules: 8,
+      duration: '4 weeks',
+      level: 'Beginner',
+      gradient: 'from-brand-400 to-accent-cyan',
+    },
+    {
+      icon: <HiOutlinePlay className="text-2xl" />,
+      title: 'MLOps & Deployment',
+      modules: 10,
+      duration: '5 weeks',
+      level: 'Advanced',
+      gradient: 'from-accent-rose to-brand-500',
+    },
   ];
 
   return (
-    <Section id="how-to-jump-in" title="How to Jump In">
-      <div className="mb-8 relative">
-        <div className="bg-primary text-white border-3 border-black p-6 shadow-brutal transform rotate-1 md:rotate-0 md:hover:rotate-1 transition-transform">
-          <p className="text-xl md:text-2xl font-bold text-center">
-            Four simple steps to becoming part of the OpenLearn community
-          </p>
-        </div>
-      </div>
-      <div className="grid md:grid-cols-2 gap-10">
-        <div>
-          <div className="space-y-6">
-            {steps.map((step) => (
-              <div key={step.number} className="flex items-start">
-                <div className="flex-shrink-0 mr-4">
-                  <div className="w-12 h-12 flex items-center justify-center bg-primary text-white font-bold text-2xl border-3 border-black">
-                    {step.number}
-                  </div>
+    <Section
+      id="tracks"
+      title="Learning Tracks"
+      subtitle="Structured paths designed to take you from fundamentals to mastery, one module at a time."
+    >
+      <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {tracks.map((track, index) => (
+          <motion.div
+            key={track.title}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
+            className="glass-card p-6 group relative overflow-hidden"
+          >
+            {/* Background glow on hover */}
+            <div className={`absolute -top-12 -right-12 w-32 h-32 bg-gradient-to-br ${track.gradient} rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
+
+            <div className="relative z-10">
+              <div className="flex items-center justify-between mb-5">
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center text-white`}>
+                  {track.icon}
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                  <p className="text-lg">{step.description}</p>
-                </div>
+                <span className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${track.level === 'Beginner' ? 'text-green-400 bg-green-500/10' :
+                  track.level === 'Intermediate' ? 'text-amber-400 bg-amber-500/10' :
+                    'text-rose-400 bg-rose-500/10'
+                  }`}>
+                  {track.level}
+                </span>
               </div>
-            ))}
-          </div>
-        </div>
-        
-        <div>
-          <div className="border-3 border-black p-6 bg-lightGray shadow-brutal">
-            <h3 className="text-2xl font-bold mb-6 text-center">Join Our Community Now!</h3>
-            
-            <div className="flex flex-col gap-4">
-              <Button 
-                href={discordInviteLink} 
-                className="flex items-center justify-center gap-2"
-              >
-                <FaDiscord className="text-2xl" /> Join us on Discord!
-              </Button>
-              
-              <Button 
-                href={githubOrgLink}
-                variant="secondary"
-                className="flex items-center justify-center gap-2"
-              >
-                <FaGithub className="text-2xl" /> Check our GitHub
-              </Button>
-              
-              <div className="mt-6 p-4 border-3 border-primary bg-white">
-                <h4 className="font-bold text-xl mb-2">Got Something to Share?</h4>
-                <p className="mb-4">
-                  We love lightning talks! If you've learned something cool or want to showcase a project,
-                  let us know in Discord and we'll schedule a quick 5-10 minute slot at our next meetup.
-                </p>
+
+              <h3 className="font-heading text-lg font-bold text-surface-100 mb-3">
+                {track.title}
+              </h3>
+
+              <div className="flex items-center gap-4 text-sm text-surface-400">
+                <span>{track.modules} modules</span>
+                <span className="w-1 h-1 rounded-full bg-surface-600" />
+                <span>{track.duration}</span>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        ))}
       </div>
     </Section>
   );

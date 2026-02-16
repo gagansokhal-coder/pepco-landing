@@ -4,10 +4,11 @@ interface ButtonProps {
   children: ReactNode;
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   className?: string;
   disabled?: boolean;
   href?: string;
+  size?: 'sm' | 'md' | 'lg';
 }
 
 const Button = ({
@@ -18,41 +19,42 @@ const Button = ({
   className = '',
   disabled = false,
   href,
+  size = 'md',
 }: ButtonProps) => {
-  const baseStyles = "px-6 py-3 font-bold text-lg border-3 border-black shadow-brutal transition transform hover:-translate-y-1 active:translate-y-0 active:shadow-none";
-  
-  const variantStyles = {
-    primary: "bg-primary text-white hover:bg-primary/90",
-    secondary: "bg-white text-black hover:bg-lightGray",
-    outline: "bg-transparent text-black hover:bg-lightGray",
+  const sizeStyles = {
+    sm: 'px-4 py-2 text-sm',
+    md: 'px-6 py-3 text-base',
+    lg: 'px-8 py-4 text-lg',
   };
-  
-  const buttonStyles = `${baseStyles} ${variantStyles[variant]} ${className} ${
-    disabled ? 'opacity-50 cursor-not-allowed hover:translate-y-0 hover:shadow-brutal' : ''
-  }`;
-  
+
+  const variantStyles = {
+    primary: 'btn-glow text-white font-semibold rounded-xl',
+    secondary: 'bg-surface-700/60 text-surface-100 font-semibold rounded-xl border border-surface-600/50 hover:bg-surface-700 hover:border-brand-500/30 hover:shadow-glow transition-all duration-300',
+    outline: 'bg-transparent text-brand-400 font-semibold rounded-xl border border-brand-500/40 hover:bg-brand-500/10 hover:border-brand-400 hover:shadow-glow transition-all duration-300',
+    ghost: 'bg-transparent text-surface-300 font-medium rounded-xl hover:text-brand-400 hover:bg-brand-500/10 transition-all duration-300',
+  };
+
+  const baseStyles = `inline-flex items-center justify-center gap-2 ${sizeStyles[size]} ${variantStyles[variant]} ${className} ${disabled ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'cursor-pointer'
+    }`;
+
   if (href) {
     return (
-      <a
-        href={href}
-        className={buttonStyles}
-        onClick={onClick}
-      >
-        {children}
+      <a href={href} className={baseStyles} onClick={onClick}>
+        <span className="relative z-10 flex items-center gap-2">{children}</span>
       </a>
     );
   }
-  
+
   return (
     <button
       type={type}
-      className={buttonStyles}
+      className={baseStyles}
       onClick={onClick}
       disabled={disabled}
     >
-      {children}
+      <span className="relative z-10 flex items-center gap-2">{children}</span>
     </button>
   );
 };
 
-export default Button; 
+export default Button;

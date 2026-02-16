@@ -1,114 +1,65 @@
 import Section from '../ui/Section';
-import { FaLaptopCode, FaUsers, FaGithub, FaUserFriends, FaTools, FaHandsHelping, FaCode, FaUserPlus } from 'react-icons/fa';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { HiOutlineAcademicCap, HiOutlineLightBulb, HiOutlineGlobeAlt, HiOutlineUserGroup } from 'react-icons/hi';
 
 const About = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
+
+  const features = [
+    {
+      icon: <HiOutlineAcademicCap className="text-2xl" />,
+      title: 'Expert-Led Lectures',
+      description: 'Learn from industry professionals and researchers through carefully curated video lectures and live sessions.',
+      color: 'from-brand-500 to-accent-violet',
+    },
+    {
+      icon: <HiOutlineLightBulb className="text-2xl" />,
+      title: 'Hands-On Projects',
+      description: 'Apply your knowledge with real-world projects, coding exercises, and practical assignments in every module.',
+      color: 'from-accent-violet to-accent-fuchsia',
+    },
+    {
+      icon: <HiOutlineGlobeAlt className="text-2xl" />,
+      title: 'Comprehensive Resources',
+      description: 'Access structured study materials, cheat sheets, research papers, and reference guides across all topics.',
+      color: 'from-accent-cyan to-brand-500',
+    },
+    {
+      icon: <HiOutlineUserGroup className="text-2xl" />,
+      title: 'Learning Community',
+      description: 'Join dedicated channels for your year and subject. Collaborate with peers, ask questions, and grow together.',
+      color: 'from-accent-fuchsia to-accent-rose',
+    },
+  ];
+
   return (
-    <Section id="whats-openlearn-about" title="What's OpenLearn About?">
-      <div className="flex flex-col space-y-10">
-        {/* Eye-catching intro */}
-        <div className="bg-primary text-white border-3 border-black p-6 md:p-8 shadow-brutal-lg transform hover:rotate-1 transition-transform">
-          <h3 className="text-3xl md:text-4xl font-bold mb-4">We Build Cool Stuff Together!</h3>
-          <p className="text-xl">
-            OpenLearn NITJ is a community where students learn by actually building projects together. 
-            We're focused on practical, hands-on learning experiences rather than just theoretical knowledge.
-          </p>
-        </div>
-        
-        {/* Mission with icons */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white border-3 border-black p-6 shadow-brutal transform hover:-rotate-1 transition-transform">
-            <h3 className="text-2xl font-bold mb-6 pb-2 border-b-3 border-black inline-block">Our Mission</h3>
-            <p className="text-lg mb-6">
-              Our mission is to foster a collaborative environment where students can:
+    <Section
+      id="about"
+      title="Why PREPCO?"
+      subtitle="Everything you need to accelerate your learning journey in AI, ML, and emerging technologies."
+    >
+      <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {features.map((feature, index) => (
+          <motion.div
+            key={feature.title}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="glass-card p-6 md:p-8 group"
+          >
+            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center text-white mb-5 group-hover:shadow-glow transition-shadow duration-300`}>
+              {feature.icon}
+            </div>
+            <h3 className="font-heading text-xl font-bold text-surface-100 mb-3">
+              {feature.title}
+            </h3>
+            <p className="text-surface-400 leading-relaxed">
+              {feature.description}
             </p>
-            <ul className="space-y-4">
-              <li className="flex items-start">
-                <div className="bg-primary text-white p-2 mr-4 border-2 border-black">
-                  <FaLaptopCode className="text-xl" />
-                </div>
-                <div>
-                  <span className="font-bold">Build Real Projects</span> — Work on meaningful projects that solve real problems
-                </div>
-              </li>
-              <li className="flex items-start">
-                <div className="bg-primary text-white p-2 mr-4 border-2 border-black">
-                  <FaUsers className="text-xl" />
-                </div>
-                <div>
-                  <span className="font-bold">Learn Together</span> — Share knowledge and learn from peers
-                </div>
-              </li>
-              <li className="flex items-start">
-                <div className="bg-primary text-white p-2 mr-4 border-2 border-black">
-                  <FaGithub className="text-xl" />
-                </div>
-                <div>
-                  <span className="font-bold">Contribute to Open Source</span> — Contribute to and learn from the open source community
-                </div>
-              </li>
-              <li className="flex items-start">
-                <div className="bg-primary text-white p-2 mr-4 border-2 border-black">
-                  <FaUserFriends className="text-xl" />
-                </div>
-                <div>
-                  <span className="font-bold">Develop In-Demand Skills</span> — Develop skills that are in demand in the industry
-                </div>
-              </li>
-            </ul>
-          </div>
-          
-          {/* Core values - enhanced version */}
-          <div className="relative border-3 border-black p-6 bg-white shadow-brutal transform hover:rotate-1 transition-transform">
-            {/* Styled badge */}
-            <div className="absolute -top-4 -right-4 bg-primary text-white border-3 border-black px-4 py-1 shadow-brutal transform rotate-6 z-10">
-              <span className="font-bold">Core Values</span>
-            </div>
-            
-            <h3 className="text-2xl font-bold mb-6 pb-2 border-b-3 border-black inline-block">What We Believe</h3>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="border-3 border-black bg-lightGray p-4 transform hover:-translate-y-1 hover:shadow-brutal transition-all">
-                <div className="flex items-center mb-2">
-                  <div className="bg-primary text-white p-2 mr-3 border-2 border-black">
-                    <FaTools className="text-xl" />
-                  </div>
-                  <h4 className="font-bold text-xl">Learning by Doing</h4>
-                </div>
-                <p>We believe the best way to learn is by working on real projects.</p>
-              </div>
-              
-              <div className="border-3 border-black bg-lightGray p-4 transform hover:-translate-y-1 hover:shadow-brutal transition-all">
-                <div className="flex items-center mb-2">
-                  <div className="bg-primary text-white p-2 mr-3 border-2 border-black">
-                    <FaHandsHelping className="text-xl" />
-                  </div>
-                  <h4 className="font-bold text-xl">Collaboration</h4>
-                </div>
-                <p>Great things happen when we work together and share knowledge.</p>
-              </div>
-              
-              <div className="border-3 border-black bg-lightGray p-4 transform hover:-translate-y-1 hover:shadow-brutal transition-all">
-                <div className="flex items-center mb-2">
-                  <div className="bg-primary text-white p-2 mr-3 border-2 border-black">
-                    <FaCode className="text-xl" />
-                  </div>
-                  <h4 className="font-bold text-xl">Open Source</h4>
-                </div>
-                <p>We contribute to and learn from the open source community.</p>
-              </div>
-              
-              <div className="border-3 border-black bg-lightGray p-4 transform hover:-translate-y-1 hover:shadow-brutal transition-all">
-                <div className="flex items-center mb-2">
-                  <div className="bg-primary text-white p-2 mr-3 border-2 border-black">
-                    <FaUserPlus className="text-xl" />
-                  </div>
-                  <h4 className="font-bold text-xl">Inclusivity</h4>
-                </div>
-                <p>Everyone is welcome, regardless of skill level or background.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          </motion.div>
+        ))}
       </div>
     </Section>
   );

@@ -11,9 +11,9 @@ import Connect from './components/sections/Connect';
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-surface-950 text-surface-100 overflow-hidden">
       <Header />
-      
+
       <main className="flex-grow">
         <Hero />
         <About />
@@ -23,7 +23,7 @@ function App() {
         <RSVP />
         <Connect />
       </main>
-      
+
       <Footer />
     </div>
   );
