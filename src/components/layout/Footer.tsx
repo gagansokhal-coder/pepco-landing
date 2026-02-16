@@ -57,7 +57,7 @@ const Footer = () => {
         <div className="section-divider mb-6" />
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-surface-500">
           <p>© {currentYear} PREPCO. Empowering learners with AI.</p>
-          <p className="text-surface-600">Built for the future of education.</p>
+          <p className="text-surface-600">Developed by Harsh Garg and Deepti Negi</p>
         </div>
       </div>
     </footer>
